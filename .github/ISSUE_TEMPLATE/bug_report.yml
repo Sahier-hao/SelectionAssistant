@@ -1,0 +1,50 @@
+name: 问题反馈
+description: 报告 bug 或异常行为
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量把复现条件写清楚；如果是取词问题，请注明出问题的应用名称和版本。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际行为和预期行为分别是什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 在 ... 中选中 ...
+        2. 点击工具条上的 ...
+        3. 看到 ...
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 版本与显示缩放
+      placeholder: Windows 11 23H2，150%
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志（可选）
+      description: "`%AppData%\\SelectionAssistant\\app.log` 里的相关片段，请先删掉 Key 等敏感信息"
+      render: text
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 已经搜索过现有 issue
+          required: true
